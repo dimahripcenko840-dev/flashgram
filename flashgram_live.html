@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0b24">
+<title>FlashGram</title>
+<style>
+:root{--bg:#0f0b24;--s1:#1a1438;--s2:#262050;--tx:#f4f1ff;--mut:#9a92c9;--line:rgba(255,255,255,.08);--grad:linear-gradient(135deg,#8b5cf6,#ec4899 65%,#f59e0b);--star:#ffc233}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#07051a}
+body{font-family:"Trebuchet MS",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx)}
+#app{max-width:480px;height:100%;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:var(--tx)}
+select option{color:#000}
+.scr{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:env(safe-area-inset-top)}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;gap:13px;padding:26px;overflow:auto;background:radial-gradient(circle at 20% 0,rgba(139,92,246,.35),transparent 50%),radial-gradient(circle at 90% 100%,rgba(236,72,153,.25),transparent 50%)}
+.logo{width:96px;height:96px;border-radius:30px;background:var(--grad);display:grid;place-items:center;margin:0 auto;box-shadow:0 12px 50px rgba(236,72,153,.45)}
+.logo svg{width:52px;height:52px}
+h1{font-size:34px;text-align:center;letter-spacing:-1px}
+h2{font-size:23px;text-align:center}
+.sub{color:var(--mut);text-align:center;line-height:1.5}
+.btn{background:var(--grad);padding:15px;border-radius:16px;font-weight:700;font-size:16px;width:100%;box-shadow:0 8px 24px rgba(139,92,246,.35)}
+.btn.o{background:var(--s1);box-shadow:none;border:1px solid var(--line)}
+.btn.sm{padding:11px;font-size:14px}
+.fld{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;gap:10px;align-items:center}
+.fld:focus-within{border-color:#8b5cf6}
+.fld input,.fld select{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:17px}
+.row{display:flex;gap:10px}
+.err{color:#ff6b8b;text-align:center;font-size:14px;min-height:18px}
+.lnk{color:#b79bff;font-weight:700;padding:6px;text-align:center}
+.seg{display:flex;background:var(--s1);border-radius:14px;padding:4px}
+.seg button{flex:1;padding:10px;border-radius:11px;font-weight:700;color:var(--mut)}
+.seg .on{background:var(--s2);color:var(--tx)}
+.head{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.head h3{flex:1;font-size:26px;letter-spacing:-.5px}
+.ib{width:40px;height:40px;border-radius:50%;background:var(--s1);display:grid;place-items:center;font-size:20px;border:1px solid var(--line)}
+.body{flex:1;overflow:auto;padding:4px 0 12px}
+.it{display:flex;gap:12px;align-items:center;padding:10px 16px;width:100%;text-align:left}
+.it:active{background:var(--s1)}
+.it b{display:block;font-size:16px}
+.it span{display:block;color:var(--mut);font-size:14px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it small{margin-left:auto;color:var(--mut);font-size:12px}
+.av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none;color:#fff}
+.av.big{width:92px;height:92px;font-size:38px;margin:0 auto}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 30px;text-align:center;color:var(--mut)}
+.empty .e{font-size:56px}
+.empty b{color:var(--tx);font-size:19px}
+.tabs{display:flex;background:rgba(26,20,56,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mut);font-weight:700}
+.tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:#c4a8ff}
+.tab.on svg{stroke:#ec4899}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:radial-gradient(circle at 80% 0,rgba(139,92,246,.18),transparent 55%)}
+.m{max-width:78%;padding:9px 13px;border-radius:18px 18px 18px 5px;background:var(--s2);line-height:1.35;word-break:break-word;align-self:flex-start}
+.m.me{background:linear-gradient(135deg,#7c4dff,#d946a8);border-radius:18px 18px 5px 18px;align-self:flex-end}
+.m small{display:block;font-size:11px;opacity:.6;text-align:right;margin-top:2px}
+.m.g{text-align:center;padding:12px 22px;background:radial-gradient(circle,var(--c),var(--s1) 75%);border:1px solid rgba(255,255,255,.18)}
+.m.g img,.gi img{width:84px;height:84px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.m.g .p{color:var(--star);font-weight:700}
+.bar{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--s1);align-items:center}
+.bar input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:11px 16px;outline:0}
+.bar .gf{font-size:24px;width:40px;height:40px}
+.send{width:42px;height:42px;border-radius:50%;background:var(--grad);font-size:18px}
+.modal{position:absolute;inset:0;background:rgba(5,3,20,.7);display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--s1);width:100%;max-height:90%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.bal{font-size:30px;font-weight:800;text-align:center}
+.bal i{font-style:normal;color:var(--star)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gi{background:radial-gradient(circle at 50% 30%,var(--c),var(--s2) 80%);border:1px solid var(--line);border-radius:20px;padding:12px 4px;text-align:center;font-size:44px}
+.gi:active{border-color:#fff}
+.gi .p{font-weight:700;color:var(--star);font-size:14px;margin-top:2px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin:0 16px 14px}
+.set{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);width:100%;gap:10px}
+.set:last-child{border:0}
+.set select{background:var(--s2);border:0;border-radius:10px;padding:8px;outline:0}
+.toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);background:#fff;color:#1b1442;padding:10px 16px;border-radius:14px;z-index:9;font-weight:700;font-size:14px;max-width:90%;text-align:center}
+.setup{font-size:14px;line-height:1.6;color:var(--mut);text-align:left}
+.setup code{color:#ffd873}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* ===== 1. PASTE YOUR FIREBASE CONFIG HERE (Firebase console > Project settings > Your apps > Web) ===== */
+const FIREBASE_CONFIG={apiKey:"AIzaSyBU7DU9WRTQ-28FUXnhwGLZydE_LXGdoBA",authDomain:"flashgram-599e0.firebaseapp.com",projectId:"flashgram-599e0",appId:"1:328377601977:web:6fcee3fa1ffdc2cecc3068"};
+/* ========================================================================================================= */
+
+const T={
+en:{start:"Get started",tag:"Real-time messaging with gifts and FlashStar.",login:"Log in",signup:"Sign up",num:"Your FlashGram number",name:"Your name",pw:"Password (min 6)",anon:"Anonymous +888",rnd:"Random",go:"Continue",chats:"Chats",contacts:"Contacts",settings:"Settings",profile:"Profile",nc:"No chats yet",ncs:"Add a contact and start your first conversation.",nk:"No contacts yet",nks:"Tap + to add someone by their FlashGram number.",add:"Add contact",ph:"Their number",save:"Save",msg:"Message",fs:"FlashStar",gifts:"Send a gift",close:"Close",poor:"Not enough FlashStar",sent:"Gift sent",lang:"Language",out:"Log out",nouser:"No FlashGram user has this number",self:"This is your own number",fill:"Fill in all fields",fsn:"New accounts get 100 FlashStar. Buying FlashStar is not available yet.",digits:"Enter the full number",me:"You"},
+uk:{start:"Почати",tag:"Месенджер у реальному часі з подарунками та FlashStar.",login:"Увійти",signup:"Реєстрація",num:"Ваш номер FlashGram",name:"Ваше ім'я",pw:"Пароль (мін. 6)",anon:"Анонімний +888",rnd:"Випадковий",go:"Продовжити",chats:"Чати",contacts:"Контакти",settings:"Налаштування",profile:"Профіль",nc:"Чатів ще немає",ncs:"Додайте контакт і почніть першу розмову.",nk:"Контактів ще немає",nks:"Натисніть +, щоб додати людину за номером FlashGram.",add:"Додати контакт",ph:"Їхній номер",save:"Зберегти",msg:"Повідомлення",fs:"FlashStar",gifts:"Надіслати подарунок",close:"Закрити",poor:"Не вистачає FlashStar",sent:"Подарунок надіслано",lang:"Мова",out:"Вийти",nouser:"Користувача з таким номером немає у FlashGram",self:"Це ваш власний номер",fill:"Заповніть усі поля",fsn:"Нові акаунти отримують 100 FlashStar. Купівля FlashStar поки недоступна.",digits:"Введіть номер повністю",me:"Ви"},
+ru:{start:"Начать",tag:"Мессенджер в реальном времени с подарками и FlashStar.",login:"Войти",signup:"Регистрация",num:"Ваш номер FlashGram",name:"Ваше имя",pw:"Пароль (мин. 6)",anon:"Анонимный +888",rnd:"Случайный",go:"Продолжить",chats:"Чаты",contacts:"Контакты",settings:"Настройки",profile:"Профиль",nc:"Чатов пока нет",ncs:"Добавьте контакт и начните первый разговор.",nk:"Контактов пока нет",nks:"Нажмите +, чтобы добавить человека по номеру FlashGram.",add:"Добавить контакт",ph:"Их номер",save:"Сохранить",msg:"Сообщение",fs:"FlashStar",gifts:"Отправить подарок",close:"Закрыть",poor:"Не хватает FlashStar",sent:"Подарок отправлен",lang:"Язык",out:"Выйти",nouser:"Пользователя с таким номером нет во FlashGram",self:"Это ваш собственный номер",fill:"Заполните все поля",fsn:"Новые аккаунты получают 100 FlashStar. Покупка FlashStar пока недоступна.",digits:"Введите номер полностью",me:"Вы"}
+};
+const LANGS={en:"English",uk:"Українська",ru:"Русский"};
+const CC=[{c:"+380",n:"🇺🇦 Ukraine",l:9},{c:"+888",n:"👻 Anonymous",l:9},{c:"+48",n:"🇵🇱 Poland",l:9},{c:"+49",n:"🇩🇪 Germany",l:10},{c:"+1",n:"🇺🇸 USA",l:10},{c:"+44",n:"🇬🇧 UK",l:10}];
+/* Animated emoji by Google Noto (served from fonts.gstatic.com); the emoji itself is the fallback if offline */
+const GIFTS=[
+{e:"🧸",k:"1f9f8",p:15,c:"#a0522d"},{e:"💝",k:"1f49d",p:15,c:"#d6336c"},{e:"🌹",k:"1f339",p:25,c:"#c2255c"},{e:"🎁",k:"1f381",p:25,c:"#7048e8"},
+{e:"🎂",k:"1f382",p:50,c:"#e8590c"},{e:"💐",k:"1f490",p:50,c:"#37b24d"},{e:"🚀",k:"1f680",p:50,c:"#1c7ed6"},{e:"🍾",k:"1f37e",p:50,c:"#f08c00"},
+{e:"🏆",k:"1f3c6",p:100,c:"#f59f00"},{e:"💍",k:"1f48d",p:100,c:"#9c36b5"},{e:"💎",k:"1f48e",p:100,c:"#15aabf"}];
+const ICON={
+chats:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6A8 8 0 1 1 21 12z"/>',
+contacts:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 4.5a3.5 3.5 0 0 1 0 7M19 15c2 .7 3 2.2 3 5"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const BOLT='<svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>';
+
+const $=s=>document.querySelector(s),app=$("#app");
+let lang="en";try{lang=localStorage.getItem("fg_lang")||"en"}catch(e){}
+const t=k=>(T[lang]||T.en)[k]??T.en[k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cinfo=c=>CC.find(x=>x.c===c)||CC[0];
+const rd=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join("");
+const digits=s=>String(s).replace(/\D/g,"");
+function fmt(cc,d){d=digits(d);const g=cinfo(cc).l===9?[2,3,4]:[3,3,4];let o=[],i=0;for(const n of g){if(d.length>i)o.push(d.slice(i,i+n));i+=n}return o.join(" ")}
+function toast(x){const e=document.createElement("div");e.className="toast";e.textContent=x;app.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function av(name,cls=""){let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))%360;return `<div class="av ${cls}" style="background:linear-gradient(135deg,hsl(${h} 70% 55%),hsl(${(h+50)%360} 75% 42%))">${esc((name.trim()[0]||"#").toUpperCase())}</div>`}
+function langSelect(id){return `<select id="${id}">${Object.keys(LANGS).map(k=>`<option value="${k}" ${k===lang?"selected":""}>${LANGS[k]}</option>`).join("")}</select>`}
+function setLang(l){lang=l;try{localStorage.setItem("fg_lang",l)}catch(e){}}
+function closeModal(){const m=$(".modal");if(m)m.remove()}
+const hhmm=ts=>ts?ts.toDate().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
+const chatId=(a,b)=>[a,b].sort().join("_");
+
+/* ===== Setup screen (shown until Firebase is configured) ===== */
+if(FIREBASE_CONFIG.apiKey.startsWith("PASTE")){
+  app.innerHTML=`<div class="scr"><div class="hero"><div class="logo">${BOLT}</div><h2>Connect your server</h2>
+  <div class="setup">FlashGram needs a free Firebase project so that people can really message each other:<br>
+  1. Create a project at <code>console.firebase.google.com</code><br>
+  2. Authentication → Sign-in method → enable <code>Email/Password</code><br>
+  3. Firestore Database → create database → Rules → paste the contents of <code>firestore.rules</code> → Publish<br>
+  4. Project settings → Your apps → Web → copy the config into <code>FIREBASE_CONFIG</code> at the top of this file.</div></div></div>`;
+  throw new Error("Firebase config missing");
+}
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth=firebase.auth(),db=firebase.firestore();
+const SV=()=>firebase.firestore.FieldValue.serverTimestamp();
+
+/* ===== State ===== */
+let me=null,contacts={},chats=[],names={},tab="chats",cur=null,unsubs=[],unsubChat=null,msgs=[],shown=false,mode="signup",tmp={cc:"+380",num:""};
+function nameOf(id){
+  if(contacts[id])return contacts[id].name;
+  if(names[id])return names[id];
+  names[id]="+"+id;
+  db.doc("users/"+id).get().then(s=>{if(s.exists){names[id]=s.data().name;refresh()}}).catch(()=>{});
+  return names[id];
+}
+function refresh(){if(me&&cur===null&&!$(".modal"))main()}
+
+auth.onAuthStateChanged(u=>{
+  unsubs.forEach(f=>f());unsubs=[];if(unsubChat){unsubChat();unsubChat=null}
+  me=null;shown=false;cur=null;contacts={};chats=[];
+  if(!u){welcome();return}
+  const id=u.email.split("@")[0];
+  unsubs.push(db.doc("users/"+id).onSnapshot(s=>{
+    if(!s.exists)return;me={id,...s.data()};
+    if(!shown){shown=true;tab="chats";main()}else if(tab==="profile")refresh();
+  },e=>toast(e.message)));
+  unsubs.push(db.collection("users/"+id+"/contacts").onSnapshot(s=>{contacts={};s.forEach(d=>contacts[d.id]=d.data());refresh()}));
+  unsubs.push(db.collection("chats").where("members","array-contains",id).onSnapshot(s=>{
+    chats=s.docs.map(d=>({id:d.id,...d.data({serverTimestamps:"estimate"})})).sort((a,b)=>(b.ts?b.ts.seconds:0)-(a.ts?a.ts.seconds:0));refresh();
+  },e=>toast(e.message)));
+});
+
+/* ===== Auth screens ===== */
+function welcome(){
+  app.innerHTML=`<div class="scr"><div class="hero">
+    <div class="logo">${BOLT}</div><h1>FlashGram</h1><p class="sub">${t("tag")}</p>
+    <button class="btn" id="go">${t("start")}</button>
+    <div class="fld" style="justify-content:center">🌐 ${langSelect("lg")}</div></div></div>`;
+  $("#go").onclick=authScreen;
+  $("#lg").onchange=e=>{setLang(e.target.value);welcome()};
+}
+function authScreen(){
+  const su=mode==="signup";
+  app.innerHTML=`<div class="scr"><div class="hero">
+    <div class="seg"><button id="m1" class="${su?"on":""}">${t("signup")}</button><button id="m2" class="${su?"":"on"}">${t("login")}</button></div>
+    <div class="fld"><select id="cc">${CC.map(c=>`<option value="${c.c}" ${c.c===tmp.cc?"selected":""}>${c.n} ${c.c}</option>`).join("")}</select></div>
+    <div class="fld"><b id="pre"></b><input id="num" type="tel" inputmode="numeric" autocomplete="off" aria-label="${t("num")}"></div>
+    ${su?`<div class="row"><button class="btn o sm" id="an">👻 ${t("anon")}</button><button class="btn o sm" id="rn">🎲 ${t("rnd")}</button></div>
+    <div class="fld"><input id="nm" maxlength="20" placeholder="${t("name")}"></div>`:""}
+    <div class="fld"><input id="pw" type="password" placeholder="${t("pw")}" autocomplete="${su?"new-password":"current-password"}"></div>
+    <div class="err" id="er"></div><button class="btn" id="ok">${t("go")}</button></div></div>`;
+  const inp=$("#num");
+  const ph=()=>{$("#pre").textContent=tmp.cc;inp.placeholder=fmt(tmp.cc,"0".repeat(cinfo(tmp.cc).l))};
+  const set=d=>{d=digits(d).slice(0,cinfo(tmp.cc).l);tmp.num=fmt(tmp.cc,d);inp.value=tmp.num};
+  ph();inp.value=tmp.num;
+  $("#m1").onclick=()=>{mode="signup";authScreen()};$("#m2").onclick=()=>{mode="login";authScreen()};
+  $("#cc").onchange=e=>{tmp.cc=e.target.value;tmp.num="";inp.value="";ph()};
+  inp.oninput=()=>set(inp.value);
+  if(su){
+    $("#an").onclick=()=>{tmp.cc="+888";$("#cc").value="+888";ph();set("88"+rd(7))};
+    $("#rn").onclick=()=>set(tmp.cc==="+888"?"88"+rd(7):rd(cinfo(tmp.cc).l));
+  }
+  $("#ok").onclick=async()=>{
+    const er=$("#er"),d=digits(tmp.cc)+digits(tmp.num),pw=$("#pw").value;
+    if(digits(tmp.num).length!==cinfo(tmp.cc).l){er.textContent=t("digits");return}
+    const nm=su?$("#nm").value.trim():"";
+    if(!pw||(su&&!nm)){er.textContent=t("fill");return}
+    $("#ok").disabled=true;
+    try{
+      if(su){
+        await auth.createUserWithEmailAndPassword(d+"@flashgram.app",pw);
+        await db.doc("users/"+d).set({name:nm,number:tmp.cc+" "+tmp.num,stars:100});
+      }else await auth.signInWithEmailAndPassword(d+"@flashgram.app",pw);
+    }catch(e){er.textContent=e.message;$("#ok").disabled=false}
+  };
+}
+
+/* ===== Main shell ===== */
+function main(){
+  if(!me)return;
+  let head="",body="";
+  if(tab==="chats"){
+    head=`<div class="head"><h3>${t("chats")}</h3></div>`;
+    body=chats.length?chats.map(c=>{const p=c.members.find(x=>x!==me.id)||me.id;return `<button class="it" data-c="${p}">${av(nameOf(p))}<div><b>${esc(nameOf(p))}</b><span>${esc(c.last||"")}</span></div><small>${hhmm(c.ts)}</small></button>`}).join(""):
+      `<div class="empty"><div class="e">💬</div><b>${t("nc")}</b>${t("ncs")}<button class="btn sm" id="ac">${t("add")}</button></div>`;
+  }else if(tab==="contacts"){
+    head=`<div class="head"><h3>${t("contacts")}</h3><button class="ib" id="ac">＋</button></div>`;
+    const ids=Object.keys(contacts);
+    body=ids.length?ids.map(id=>`<button class="it" data-c="${id}">${av(contacts[id].name)}<div><b>${esc(contacts[id].name)}</b><span>+${esc(id)}</span></div></button>`).join(""):
+      `<div class="empty"><div class="e">👥</div><b>${t("nk")}</b>${t("nks")}</div>`;
+  }else if(tab==="settings"){
+    head=`<div class="head"><h3>${t("settings")}</h3></div>`;
+    body=`<div class="card"><div class="set"><span>🌐 ${t("lang")}</span>${langSelect("lg")}</div><button class="set" id="lo"><span>↩ ${t("out")}</span></button></div>`;
+  }else{
+    head=`<div class="head"><h3>${t("profile")}</h3></div>`;
+    body=`<div style="padding:10px 16px 18px;text-align:center">${av(me.name,"big")}<h2 style="margin-top:12px">${esc(me.name)}</h2><p class="sub">${esc(me.number)}</p></div>
+      <div class="card" style="padding:16px"><div class="sub">${t("fs")}</div><div class="bal">⭐ <i>${me.stars}</i></div><p class="sub" style="font-size:13px;margin-top:6px">${t("fsn")}</p></div>`;
+  }
+  const tabs=["contacts","chats","settings","profile"];
+  app.innerHTML=`<div class="scr">${head}<div class="body">${body}</div></div>
+    <div class="tabs">${tabs.map(k=>`<button class="tab ${k===tab?"on":""}" data-t="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${t(k)}</button>`).join("")}</div>`;
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.t;main()});
+  document.querySelectorAll(".it").forEach(b=>b.onclick=()=>chat(b.dataset.c));
+  const q=id=>document.getElementById(id);
+  if(q("ac"))q("ac").onclick=addContact;
+  if(q("lg"))q("lg").onchange=e=>{setLang(e.target.value);main()};
+  if(q("lo"))q("lo").onclick=()=>auth.signOut();
+}
+
+function addContact(){
+  closeModal();
+  const el=document.createElement("div");el.className="modal";
+  el.innerHTML=`<div class="sheet"><h2>${t("add")}</h2>
+    <div class="fld"><input id="cp" type="tel" inputmode="tel" maxlength="20" placeholder="${t("ph")} (+380…)"></div>
+    <div class="fld"><input id="cn" maxlength="24" placeholder="${t("name")}"></div>
+    <div class="err" id="er"></div><button class="btn" id="sv">${t("save")}</button><button class="lnk" id="cl">${t("close")}</button></div>`;
+  app.appendChild(el);
+  el.onclick=e=>{if(e.target===el)closeModal()};
+  $("#cl").onclick=closeModal;
+  $("#sv").onclick=async()=>{
+    const id=digits($("#cp").value),er=$("#er");
+    if(id.length<8){er.textContent=t("digits");return}
+    if(id===me.id){er.textContent=t("self");return}
+    try{
+      const s=await db.doc("users/"+id).get();
+      if(!s.exists){er.textContent=t("nouser");return}
+      const nm=$("#cn").value.trim()||s.data().name;
+      await db.doc("users/"+me.id+"/contacts/"+id).set({name:nm});
+      names[id]=s.data().name;closeModal();chat(id);
+    }catch(e){er.textContent=e.message}
+  };
+}
+
+/* ===== Chat ===== */
+function chat(peer){
+  cur=peer;msgs=[];
+  app.innerHTML=`<div class="scr"><div class="head" style="background:var(--s1)"><button class="ib" id="bk">←</button>${av(nameOf(peer))}<h3 style="font-size:19px">${esc(nameOf(peer))}</h3><button class="ib" id="st">⭐</button></div>
+    <div class="msgs" id="ms"></div>
+    <div class="bar"><button class="gf" id="gf">🎁</button><input id="in" placeholder="${t("msg")}" autocomplete="off"><button class="send" id="sd">➤</button></div></div>`;
+  if(unsubChat)unsubChat();
+  unsubChat=db.collection("chats/"+chatId(me.id,peer)+"/messages").orderBy("ts").onSnapshot(s=>{
+    msgs=s.docs.map(d=>d.data({serverTimestamps:"estimate"}));paint();
+  },e=>toast(e.message));
+  $("#bk").onclick=()=>{cur=null;if(unsubChat){unsubChat();unsubChat=null}tab="chats";main()};
+  $("#gf").onclick=$("#st").onclick=shop;
+  $("#sd").onclick=send;$("#in").onkeydown=e=>{if(e.key==="Enter")send()};
+}
+function paint(){
+  const b=$("#ms");if(!b||cur===null)return;
+  b.innerHTML=msgs.map(m=>{
+    const mine=m.from===me.id?"me":"";
+    if(m.g!==undefined&&GIFTS[m.g]){const g=GIFTS[m.g];return `<div class="m g ${mine}" style="--c:${g.c}">${gimg(g)}<div class="p">⭐ ${m.p}</div><small>${hhmm(m.ts)}</small></div>`}
+    return `<div class="m ${mine}">${esc(m.t||"")}<small>${hhmm(m.ts)}</small></div>`;
+  }).join("");
+  b.scrollTop=b.scrollHeight;
+}
+const gimg=g=>`<img alt="${g.e}" src="https://fonts.gstatic.com/s/e/notoemoji/latest/${g.k}/512.webp" onerror="this.replaceWith(document.createTextNode('${g.e}'))">`;
+
+async function post(m){
+  const peer=cur,cid=chatId(me.id,peer),b=db.batch();
+  b.set(db.collection("chats/"+cid+"/messages").doc(),{from:me.id,to:peer,...m,ts:SV()});
+  b.set(db.doc("chats/"+cid),{members:[me.id,peer],last:m.g!==undefined?"🎁 "+GIFTS[m.g].e:m.t,ts:SV()},{merge:true});
+  if(m.p)b.update(db.doc("users/"+me.id),{stars:firebase.firestore.FieldValue.increment(-m.p)});
+  await b.commit();
+}
+function send(){
+  const i=$("#in"),v=i.value.trim();if(!v)return;i.value="";
+  post({t:v}).catch(e=>toast(e.message));
+}
+
+/* ===== Gifts ===== */
+function shop(){
+  closeModal();
+  const el=document.createElement("div");el.className="modal";
+  el.innerHTML=`<div class="sheet"><h2>${t("gifts")}</h2><div class="bal">⭐ <i>${me.stars}</i> FlashStar</div>
+    <div class="grid">${GIFTS.map((g,i)=>`<button class="gi" data-i="${i}" style="--c:${g.c}">${gimg(g)}<div class="p">⭐ ${g.p}</div></button>`).join("")}</div>
+    <button class="lnk" id="cl">${t("close")}</button></div>`;
+  app.appendChild(el);
+  el.onclick=e=>{if(e.target===el)closeModal()};
+  $("#cl").onclick=closeModal;
+  el.querySelectorAll("[data-i]").forEach(b=>b.onclick=async()=>{
+    const i=+b.dataset.i,g=GIFTS[i];
+    if(me.stars<g.p){toast(t("poor"));return}
+    closeModal();
+    try{await post({g:i,p:g.p});toast(t("sent")+" "+g.e)}catch(e){toast(e.message)}
+  });
+}
+</script>
+</body>
+</html>
